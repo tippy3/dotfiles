@@ -19,9 +19,10 @@
   gpgsign = true
 [alias]
   br = branch
+  brd = branch --delete-merged origin
   ch = checkout
   co = commit
-  pl = pull
+  pl = pull --ff-only
   ps = push
   sw = switch
   st = status -s
