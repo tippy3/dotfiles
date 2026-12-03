@@ -96,7 +96,7 @@ function set_my_context() {
   fi
   # Update kubeconfig
   if [[ -n "$eks_cluster" ]]; then
-    aws eks update-kubeconfig --name "$eks_cluster" --alias "$MY_CONTEXT" --user-alias "$AWS_PROFILE"
+    aws eks update-kubeconfig --name "$eks_cluster" --alias "$MY_CONTEXT" --user-alias "$MY_CONTEXT"
   fi
   # Login to ECR
   if docker info 1>/dev/null 2>/dev/null; then
