@@ -96,8 +96,7 @@ function set_my_context() {
   fi
   # Update kubeconfig
   if [[ -n "$eks_cluster" ]]; then
-    aws eks update-kubeconfig --name "$eks_cluster" --alias "$MY_CONTEXT" --user-alias "$MY_CONTEXT"
-    kubectl --context "$MY_CONTEXT" config unset current-context
+    aws eks update-kubeconfig --name "$eks_cluster" --alias "$MY_CONTEXT" --user-alias "$AWS_PROFILE"
   fi
   # Login to ECR
   if docker info 1>/dev/null 2>/dev/null; then
@@ -108,42 +107,6 @@ function set_my_context() {
   fi
   message="MY_CONTEXT: $MY_CONTEXT, AWS: $AWS_PROFILE ($aws_account_id), EKS: $eks_cluster"
   printf '\033[1;32m%s\033[0m\n' "$message"
-}
-
-# Override kubectl
-function kubectl() {
-  if [ -z "${MY_CONTEXT:-}" ]; then
-    echo "error: MY_CONTEXT is not set" >&2
-    return 1
-  fi
-  command kubectl --context "$MY_CONTEXT" "$@"
-}
-
-# Override k9s
-function k9s() {
-  if [ -z "${MY_CONTEXT:-}" ]; then
-    echo "error: MY_CONTEXT is not set" >&2
-    return 1
-  fi
-  command k9s --context "$MY_CONTEXT" "$@"
-}
-
-# Override flux
-function flux() {
-  if [ -z "${MY_CONTEXT:-}" ]; then
-    echo "error: MY_CONTEXT is not set" >&2
-    return 1
-  fi
-  command flux --context "$MY_CONTEXT" "$@"
-}
-
-# Override istioctl
-function istioctl() {
-  if [ -z "${MY_CONTEXT:-}" ]; then
-    echo "error: MY_CONTEXT is not set" >&2
-    return 1
-  fi
-  command istioctl --context "$MY_CONTEXT" "$@"
 }
 
 # Open files with vscode
