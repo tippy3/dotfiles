@@ -2,13 +2,13 @@
 
 ### git clone
 
-まずはSSHキーを作る
+まずはSSHキーを生成し、GitHubの`Authentication keys`と`Signing keys`の両方に登録する。
 
 ```zsh
 curl -sf https://raw.githubusercontent.com/tippy3/dotfiles/main/init_github.sh | sh -
 ```
 
-出力された公開鍵をGitHubに登録し、それを使ってcloneする
+それを使ってこのリポジトリをcloneする。
 
 ```zsh
 cd ~/Documents/tippy3
@@ -55,17 +55,6 @@ asdf plugin list all | grep kubectl
 asdf plugin update --all
 # バージョンの検索
 asdf list all kubectl
-```
-
-### GitHub用のGPGキーの作成
-
-```zsh
-# GPGキーの作成
-# ECC, Curve 25519, 無期限
-# 名前とメールアドレスはGitHubのもの。コメントとパスワードは空
-LANG=C gpg --full-gen-key
-# 公開鍵をクリップボードにコピーしてGitHubに登録
-gpg -a --export C6E58267D8785108F1408B4BD88ED59EBA88F15B | pbcopy
 ```
 
 ### その他メモ

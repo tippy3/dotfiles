@@ -10,9 +10,8 @@
   default = current
 [pull]
   default = current
-  rebase = false # this is default
 [gpg]
-  program = gpg
+  format = ssh
 [commit]
   gpgsign = true
 [tag]
