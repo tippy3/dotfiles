@@ -21,10 +21,10 @@ cd dotfiles
 ### 各スクリプトの使い方
 
 ```zsh
-# シンボリックリンクの作成
-./create_link.sh
 # macOSの設定
 ./defaults.sh
+# シンボリックリンクの作成
+./create_link.sh
 ```
 
 ### Homebrew (.Brewfile)
