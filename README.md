@@ -44,11 +44,10 @@ bb check
 ### asdf (.tool-versions)
 
 ```zsh
-# 最初に.tool-versionsに書く
+# 事前にpluginのinstallが必要（手動）
+asdf plugin add kubectl
 # .tool-versionsにあるものをすべてinstall
 asdf install
-# pluginがない場合はinstallが必要
-asdf plugin add kubectl
 # pluginの検索
 asdf plugin list all | grep kubectl
 # pluginのアップデート
