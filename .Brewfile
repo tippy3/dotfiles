@@ -1,5 +1,6 @@
 tap "aws/tap", trusted: true
 tap "fluxcd/tap", trusted: true
+tap "manaflow-ai/cmux", trusted: true
 brew "actionlint"
 brew "asdf"
 brew "aws/tap/eks-node-viewer"
@@ -39,6 +40,7 @@ brew "fluxcd/tap/flux"
 cask "1password"
 cask "claude"
 cask "claude-code"
+cask "cmux"
 cask "docker"
 cask "google-japanese-ime"
 cask "karabiner-elements"
