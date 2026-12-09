@@ -63,5 +63,5 @@ asdf list all kubectl
   - GitHubアカウントを使用
 - Claudeのシンボリックリンクは手動で作成が必要
   - `mkdir ~/.claude`
-  - `ln -sf "$(pwd)/claude/claude-settings.json" ~/.claude/settings.json`
+  - `ln -sf "$(pwd)/claude/settings.json" ~/.claude/settings.json`
   - `ln -sf "$(pwd)/claude/CLAUDE.md" ~/.claude/CLAUDE.md`
